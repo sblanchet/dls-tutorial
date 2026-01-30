@@ -1,18 +1,18 @@
 \chapter{TestManager}
 
-TestManager is a graphical application to visualize channels exported
+TestManager is a graphical application for visualizing channels exported
 by PdServer. The official documentation is available in
 \cite{testmanager_user_manual}.
 
 
-\section{Install prerequesites}
+\section{Install prerequisites}
 
-\subsubsection{Run a windows application on Linux}
-TestManager is a Windows application, that needs \texttt{wine} to run
+\subsubsection{Run a Windows application on Linux}
+TestManager is a Windows application that needs \texttt{wine} to run
 on Linux.  Wine exists in two flavors: \texttt{wine32} for 32-bit
 applications and \texttt{wine64} for 64-bit ones.  As a 32-bit
-application, Testmanager requires \textbf{wine32} to run on Linux. It
-does not work with wine64!
+application, TestManager requires \textbf{wine32} to run on Linux; it
+does not work with wine64.
 
 
 \subsubsection{Install wine32}
@@ -31,7 +31,7 @@ apt install wine32
 
 \section{Install TestManager}
 
-TestManager is a single-executable application, that it very easy to setup.
+TestManager is a single-executable application that is very easy to set up.
 
 \noindent Download the file:
 
@@ -39,9 +39,9 @@ TestManager is a single-executable application, that it very easy to setup.
 wget http://etherlab.org/download/testmanager/msr_test_manager_3_6_4.exe
 \end{verbatim}
 
-The first starting may be very long, because \texttt{wine} is
-initialising a full windows environment. Fortunately, the next
-starting will be faster.
+The first start may be very long because \texttt{wine} is
+initializing a full Windows environment. Fortunately, subsequent
+starts are faster.
 
 
 \section{Configure TestManager}
@@ -60,12 +60,12 @@ wine msr_test_manager_3_6_4.exe
 \includegraphics[width=0.5\textwidth]{genpicts/testmanager-00.eps}
 \end{center}
 
-It can be closed by clicking on the \textit{Start Now} button,
-or by waiting few seconds until the red progression bar reaches
-IgH logo at the right side.
+It can be closed by clicking the \textit{Start Now} button,
+or by waiting a few seconds until the red progress bar reaches
+the IgH logo on the right.
 
 
-\item The main windows appears. Fill the host (127.0.0.1) and port
+\item The main window appears. Fill in the host (127.0.0.1) and port
   (2345) input boxes, then click \textit{Connect}.
 
 \begin{center}
@@ -74,7 +74,7 @@ IgH logo at the right side.
 
 
 \item If the connection is successful, a tree item appears on the left
-  side, and the link quality bar becomes green
+  side, and the link quality bar turns green
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-02.eps}
@@ -83,31 +83,31 @@ IgH logo at the right side.
 If nothing appears, check that the test server\footnote{see
 section \ref{test-server-for-testmanager}}
 is still running and that the host and port are correctly
-typed in the input boxes.
+entered in the input boxes.
 
 
 \item Create a widget to display the signal.
-  Right-click on the right panel, and select \textit{New Page}.
+  Right-click on the right panel and select \textit{New Page}.
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-03.eps}
 \end{center}
 
-\item Enter a page name, for example \textit{Page1}
+\item Enter a page name, for example \textit{Page1}.
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-04.eps}
 \end{center}
 
 
-\item Right-click on \textit{Page1}, and select \textit{New Component | Channel (Graph) | Single Channell Scrolling Graph}
+\item Right-click on \textit{Page1} and select \textit{New Component | Channel (Graph) | Single Channel Scrolling Graph}
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-05.eps}
 \end{center}
 
 \item Expand the tree in the left panel to find the
-  \textit{RT-Variable/s1/c}. channel. Drag-and-drop it to the orange area at
+  \textit{RT-Variable/s1/c} channel. Drag and drop it to the orange area at
   the bottom of the channel widget.
 
 \begin{center}
@@ -115,15 +115,15 @@ typed in the input boxes.
 \end{center}
 
 
-\item The channel is plotted in real-time. Drag the corner of the widget to
-  increase the size to see better the channel.
+\item The channel is plotted in real time. Drag the corner of the widget to
+  increase the size to see the channel more clearly.
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-07.eps}
 \end{center}
 
 
-\item To edit the widget properties, right-click on it, then select \textit{Configure}
+\item To edit the widget properties, right-click on it and select \textit{Configure}.
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-08.eps}
@@ -139,8 +139,8 @@ The property window appears. Change the following values:
 \includegraphics[width=0.7\textwidth]{genpicts/testmanager-09.eps}
 \end{center}
 
-\item The default sample rate is low (2~Hz), to increase it,
-  right-click on the widget, then select \textit{Data Transfer}
+\item The default sample rate is low (2~Hz). To increase it,
+  right-click on the widget and select \textit{Data Transfer}
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/testmanager-10.eps}
@@ -164,7 +164,7 @@ curve, increase both \textit{Sample Rate} and \textit{Buffer Size/s}.
 \end{center}
 
 \section{Go further}
-To go further with Testmanager, you need to read the official
-documentation which is available in \cite{testmanager_user_manual}.
+To go further with TestManager, read the official
+documentation, which is available in \cite{testmanager_user_manual}.
 
 \end{itemize}

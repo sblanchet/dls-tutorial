@@ -2,14 +2,14 @@
 
 
 \label{chap:dls}
-Data Logging Service (DLS) is a data logging system for EtherLab. It
-connects to PdServ and stores the time-series to disk.
+The Data Logging Service (DLS) is a data logging system for EtherLab. It
+connects to PdServ and stores time series on disk.
 The official documentation is available in \cite{dls_user_manual}.
 
 
-\section{Install prerequesites}
+\section{Install prerequisites}
 
-The following prerequesites must be installed to compile DLS.
+The following prerequisites must be installed to compile DLS.
 
 \subsubsection{Binary packages}
 \begin{verbatim}
@@ -21,10 +21,10 @@ sudo apt install autoconf libtool libexpat1-dev    \
 \end{verbatim}
 
 \subsubsection{PdCom library}
-PdCom is the library to speak with PdServ. It must be downloaded and
-compiled from the sources.
+PdCom is the library used to communicate with PdServ. It must be downloaded
+and compiled from source.
 
-\noindent Download and compile PdCom library
+\noindent Download and compile the PdCom library
 \begin{verbatim}
 cd /tmp
 git clone https://gitlab.com/etherlab.org/pdcom.git
@@ -42,9 +42,9 @@ sudo make install
 
 
 
-\section{Get DLS source code}
-Download the source code with mercurial, then switch to the revision
-that has been tested in this tutorial (rev 370553789444).
+\section{Get the DLS source code}
+Download the source code with git, then switch to the revision
+that has been tested in this tutorial (commit 370553789444).
 \begin{verbatim}
 cd /tmp
 git clone https://gitlab.com/etherlab.org/dls.git
@@ -52,7 +52,7 @@ cd dls
 git checkout 370553789444fc6c19ae22091db00067791370ef
 \end{verbatim}
 
-\section{Compile DLS source code}
+\section{Compile the DLS source code}
 
 DLS uses a classic autoconf script to generate the Makefile.
 \begin{verbatim}
@@ -63,16 +63,16 @@ make
 \end{verbatim}
 
 
-\section{Install DLS programs}
-The programs are installed in \texttt{/opt/etherlab} \\
+\section{Install the DLS programs}
+The programs are installed in \texttt{/opt/etherlab}. \\
 
 \begin{verbatim}
 sudo make -C /tmp/dls install
 sudo ldconfig
 \end{verbatim}
 
-\subsubsection{Create system account}
-Create a system account \texttt{dls}
+\subsubsection{Create a system account}
+Create a system account \texttt{dls}.
 
 \begin{verbatim}
 sudo useradd -s /usr/sbin/nologin -r dls
@@ -87,9 +87,9 @@ sudo install -d -o dls -g dls /home/dls/data
 \end{verbatim} 
 
 
-\section{Manage acquisition with dls\_ctl }
+\section{Manage acquisitions with dls\_ctl}
 
-The acquisition are managed with \texttt{dls\_ctl}.
+Acquisitions are managed with \texttt{dls\_ctl}.
 
 \begin{verbatim}
 sudo -i
@@ -98,22 +98,22 @@ dls_ctl -d /home/dls/data
 \end{verbatim}
 
 \subsubsection{Initialize the data directory}
-The main window appears. The program asks if the data directory
-  shall be initialized. Answer YES.
+The main window appears. The program asks whether the data directory
+  should be initialized. Answer YES.
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/dls_ctl-00.eps}
 \end{center}
 
 \subsubsection{Start the acquisition daemon}
-The program asks if the acquisition daemon
-  shall be started. Answer YES.
+The program asks whether the acquisition daemon
+  should be started. Answer YES.
 
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/dls_ctl-01.eps}
 \end{center}
 
-\noindent In the console, a message shows that the dls daemon is now running.
+\noindent In the console, a message indicates that the DLS daemon is now running.
 
 \begin{verbatim}
 dls_ctl 1.4.0-rc2 revision 51dc3443178a
@@ -132,15 +132,15 @@ DLS running with PID 26307 [daemon]
 \end{center}
 
 
-\noindent Fill the form with the job properties. Warning: unlike the others,
-the field \textit{Source} cannot be modify later. therefore it must be
-enter correctly at the first time.
+\noindent Fill in the form with the job properties. Warning: unlike the other
+fields, the \textit{Source} field cannot be modified later; therefore it must be
+entered correctly the first time.
 
 \begin{center}
 \includegraphics[width=0.35\textwidth]{genpicts/dls_ctl-03.eps}
 \end{center}
 
-\noindent The new job appears in the list, double-click on it
+\noindent The new job appears in the list. Double-click it
 to edit the channels.
 
 \begin{center}
@@ -152,7 +152,7 @@ to edit the channels.
 \includegraphics[width=0.75\textwidth]{genpicts/dls_ctl-05.eps}
 \end{center}
 
-\noindent Select channel \textit{/s1/c}
+\noindent Select the channel \textit{/s1/c}
 \begin{center}
 \includegraphics[width=0.75\textwidth]{genpicts/dls_ctl-06.eps}
 \end{center}
@@ -162,12 +162,12 @@ to edit the channels.
 \includegraphics[width=0.75\textwidth]{genpicts/dls_ctl-07.eps}
 \end{center}
 
-\noindent Click on the button \textit{Start}
+\noindent Click the \textit{Start} button
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/dls_ctl-08.eps}
 \end{center}
 
-\noindent The aquisition is running.
+\noindent The acquisition is running.
 \begin{center}
 \includegraphics[width=\textwidth]{genpicts/dls_ctl-09.eps}
 \end{center}
@@ -183,7 +183,7 @@ The newer viewer (\texttt{dlsgui}) is explained in section \ref{chap:dlsgui}.
 
 \subsubsection{Run dls\_view}
 
-Unlike \texttt{dlsgui}, \texttt{dls\_view} needs filesystem access to the
+Unlike \texttt{dlsgui}, \texttt{dls\_view} needs file system access to the
 recorded data.
 
 \begin{verbatim}
@@ -193,7 +193,7 @@ dls_view -d /home/dls/data
 \end{verbatim}
 
 
-\noindent Select the acquisition job to display
+\noindent Select the acquisition job to display.
 
 \begin{center}
 \includegraphics[width=0.9\textwidth]{genpicts/dls_view-00.eps}
@@ -206,15 +206,15 @@ dls_view -d /home/dls/data
 \end{center}
 
 
-\noindent The plot appears as a green rectangle because but the lines
-are overmuch condensed.
+\noindent The plot appears as a green rectangle because the lines
+are too densely compressed.
 
 \begin{center}
 \includegraphics[width=0.9\textwidth]{genpicts/dls_view-02.eps}
 \end{center}
 
 
-\noindent Draw a rectangle in the viewing area to zoom in, click on
+\noindent Draw a rectangle in the viewing area to zoom in; click on
 the viewing area to zoom out. See \cite{dls_user_manual} for the
 complete description of the user interface.
 
