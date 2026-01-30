@@ -11,6 +11,7 @@
 \usepackage{hyperref}
 \usepackage{graphicx}
 \usepackage{epstopdf}
+\usepackage{microtype}
 \hypersetup{
     bookmarks=true,         % show bookmarks bar?
     unicode=false,          % non-Latin characters in Acrobat bookmarks
@@ -31,13 +32,74 @@
     filecolor=black,        % color of file links
     urlcolor=black          % color of external links
 }
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
 \usepackage{longtable}
 \usepackage{lscape}
 
+\usepackage{xcolor}
 \usepackage{listings}
 \usepackage{textcomp}
 \lstset{upquote=true} % use single quote for listing
-\lstset{frame=single,basicstyle=\small\ttfamily, basewidth=0.51em} % verbatim-like
+\lstdefinestyle{shellbase}{
+  language=sh,
+  basicstyle=\small\ttfamily,
+  frame=single,
+  columns=fullflexible,
+  basewidth=0.51em,
+  backgroundcolor=\color{gray!10},
+  breaklines=true,
+  breakatwhitespace=true,
+  breakatwhitespace=false,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2
+}
+\lstdefinestyle{shelloutstyle}{
+  style=shellbase,
+  backgroundcolor=\color{gray!5},
+  numbers=none
+}
+\lstnewenvironment{shellcmd}{
+  \lstset{
+    style=shellbase,
+    numbers=left,
+    numberstyle=\color{gray}\ttfamily\small,
+    numbersep=6pt,
+    xleftmargin=1.8em,
+    framexleftmargin=1.8em
+  }
+  \renewcommand{\thelstnumber}{\$}
+}{}
+\lstnewenvironment{shellout}{
+  \lstset{style=shelloutstyle}
+}{}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\newtcolorbox{warning}{
+  breakable,
+  colback=orange!10,
+  colframe=orange!60!black,
+  title=Warning,
+  fonttitle=\bfseries,
+  left=1mm,
+  right=1mm,
+  top=1mm,
+  bottom=1mm
+}
+\newtcolorbox{note}{
+  breakable,
+  colback=blue!5,
+  colframe=blue!60!black,
+  title=Note,
+  fonttitle=\bfseries,
+  left=1mm,
+  right=1mm,
+  top=1mm,
+  bottom=1mm
+}
 
 % Redefine header and footer with fancyhdr
 \usepackage{fancyhdr}

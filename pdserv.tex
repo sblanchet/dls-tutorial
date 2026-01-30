@@ -10,47 +10,47 @@ server.
 
 \noindent Open a terminal and type (the trailing backslash means that
 the command continues on the next line).
-\begin{verbatim}
+\begin{shellcmd}
 sudo apt install git cmake g++ pkg-config     \
                  libdb-dev libsasl2-dev libyaml-dev \
                  liblog4cplus-dev libcommoncpp2-dev
-\end{verbatim}
+\end{shellcmd}
 
 
 \section{Get the PdServ source code}
 Download the source code with git, then switch to the revision that has
 been tested in this tutorial (rev 528).
 
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp
 git clone https://gitlab.com/etherlab.org/pdserv.git
 cd pdserv
 git checkout 528
-\end{verbatim}
+\end{shellcmd}
 
 \section{Compile the PdServ source code}
 
 PdServ needs \texttt{cmake} to create the Makefile.\\
 Do not forget the dot immediately after \texttt{cmake}.
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp/pdserv
 cmake . -DCMAKE_INSTALL_PREFIX=/opt/etherlab
 make
-\end{verbatim}
+\end{shellcmd}
 
 
 \section{Install the PdServ library}
 The library is installed in \texttt{/opt/etherlab}. \\
 Become root with \texttt{sudo -i}, then run the installation commands.
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo -i
 cd /tmp/pdserv
 make install
 echo /opt/etherlab/lib > /etc/ld.so.conf.d/etherlab.conf
 /sbin/ldconfig
 ln -sf /opt/etherlab/lib/pkgconfig/libpdserv.pc /usr/share/pkgconfig/
-\end{verbatim}
+\end{shellcmd}
 
 
 \section{Compile a test server}
@@ -60,47 +60,49 @@ to have more visible signals in the viewer.
 
 \noindent Edit the file \texttt{/tmp/pdserv/test/test1.cpp} with
 \texttt{gedit},
-\begin{verbatim}
+\begin{shellcmd}
 gedit /tmp/pdserv/test/test1.cpp
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Go to line 165 and add this line at the beginning of the while loop.
 
-\begin{verbatim}
+\begin{shellout}
         s1.c = (s1.c + 1) % 20;
-\end{verbatim}
+\end{shellout}
 
 \noindent Check the modification with git.
 
 
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp/pdserv
 git diff
+\end{shellcmd}
 
+\begin{shellout}
 diff --git a/test/test1.cpp b/test/test1.cpp
 index db5cb2d..20c2f68 100644
 --- a/test/test1.cpp
 +++ b/test/test1.cpp
 @@ -170,6 +170,7 @@ int main(int argc, const char *argv[])
 
-     int i;
-     while (1) {
+    int i;
+    while (1) {
 +        s1.c = (s1.c + 1) % 20;
-         //sleep(1);
-         usleep(100000);
-         clock_gettime(CLOCK_REALTIME, &time);
-\end{verbatim}
+        //sleep(1);
+        usleep(100000);
+        clock_gettime(CLOCK_REALTIME, &time);
+\end{shellout}
 
 \noindent Compile the test server
 
-\begin{verbatim}
+\begin{shellcmd}
 g++ -o test1 test1.cpp -I/opt/etherlab/include -L/opt/etherlab/lib -lpdserv
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Run the program
-\begin{verbatim}
+\begin{shellcmd}
 ./test1
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Keep this program running until the end of the tutorial
 to have a test server for TestManager and DLS.

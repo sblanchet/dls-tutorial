@@ -9,30 +9,29 @@ newer viewer for DLS.
 The following prerequisites must be installed to compile \texttt{dlsgui}.
 
 \subsubsection{Binary packages}
-\begin{verbatim}
+\begin{shellcmd}
 sudo apt install  qt5-qmake qt5-default libqt5svg5-dev qttools5-dev
-
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Compile widgets
 
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp/dls/widgets
 qmake PREFIX=/opt/etherlab
 make
-\end{verbatim}
+\end{shellcmd}
 
 
 \noindent Compile dlsgui
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp/dls/gui
 qmake PREFIX=/opt/etherlab
 make
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Install the program
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo -i
 cd /tmp/dls
 install -m755 -oroot -groot gui/dlsgui /opt/etherlab/bin/
@@ -41,16 +40,16 @@ echo /opt/etherlab/lib > /etc/ld.so.conf.d/etherlab.conf
 make -c /tmp/dls/widget install
 make -c /tmp/dls/gui install
 ldconfig
-\end{verbatim}
+\end{shellcmd}
 
 
 
 \section{Run dlsgui}
 
 
-\begin{verbatim}
+\begin{shellcmd}
 /opt/etherlab/bin/dlsgui
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Open the data source menu
 \begin{center}

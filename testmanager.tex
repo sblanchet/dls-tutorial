@@ -21,23 +21,22 @@ which is disabled by default on Ubuntu 64-bit.
 Therefore the \texttt{i386} architecture must be enabled to install
 \texttt{wine32}.
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo -i
 dpkg --add-architecture i386
 apt update
 apt install wine32
-\end{verbatim}
+\end{shellcmd}
 
 
 \section{Install TestManager}
 
 TestManager is a single-executable application that is very easy to set up.
 
-\noindent Download the file:
-
-\begin{verbatim}
+\noindent Download the file from https://etherlab.org/
+\begin{shellcmd}
 wget http://etherlab.org/download/testmanager/msr_test_manager_3_6_4.exe
-\end{verbatim}
+\end{shellcmd}
 
 The first start may be very long because \texttt{wine} is
 initializing a full Windows environment. Fortunately, subsequent
@@ -49,9 +48,9 @@ starts are faster.
 
 \item Run TestManager with \texttt{wine}
 
-\begin{verbatim}
+\begin{shellcmd}
 wine msr_test_manager_3_6_4.exe
-\end{verbatim}
+\end{shellcmd}
 
 
 \item The splash screen appears

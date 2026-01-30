@@ -12,20 +12,20 @@ The official documentation is available in \cite{dls_user_manual}.
 The following prerequisites must be installed to compile DLS.
 
 \subsubsection{Binary packages}
-\begin{verbatim}
+\begin{shellcmd}
 sudo apt install autoconf libtool libexpat1-dev    \
                  libxml2-dev libfltk1.3-dev        \
                  libfftw3-dev liburiparser-dev     \
                  protobuf-compiler libprotobuf-dev \
                  libpcre3-dev
-\end{verbatim}
+\end{shellcmd}
 
 \subsubsection{PdCom library}
 PdCom is the library used to communicate with PdServ. It must be downloaded
 and compiled from source.
 
 \noindent Download and compile the PdCom library
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp
 git clone https://gitlab.com/etherlab.org/pdcom.git
 cd pdcom
@@ -33,69 +33,69 @@ git checkout 3.0.9
 ./bootstrap.sh
 ./configure --prefix=/opt/etherlab
 make
-\end{verbatim}
+\end{shellcmd}
 
 \noindent Install the PdCom library
-\begin{verbatim}
+\begin{shellcmd}
 sudo make install
-\end{verbatim}
+\end{shellcmd}
 
 
 
 \section{Get the DLS source code}
 Download the source code with git, then switch to the revision
 that has been tested in this tutorial (commit 370553789444).
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp
 git clone https://gitlab.com/etherlab.org/dls.git
 cd dls
 git checkout 370553789444fc6c19ae22091db00067791370ef
-\end{verbatim}
+\end{shellcmd}
 
 \section{Compile the DLS source code}
 
 DLS uses a classic autoconf script to generate the Makefile.
-\begin{verbatim}
+\begin{shellcmd}
 cd /tmp/dls
 ./bootstrap.sh
 ./configure --prefix=/opt/etherlab
 make
-\end{verbatim}
+\end{shellcmd}
 
 
 \section{Install the DLS programs}
 The programs are installed in \texttt{/opt/etherlab}. \\
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo make -C /tmp/dls install
 sudo ldconfig
-\end{verbatim}
+\end{shellcmd}
 
 \subsubsection{Create a system account}
 Create a system account \texttt{dls}.
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo useradd -s /usr/sbin/nologin -r dls
-\end{verbatim}
+\end{shellcmd}
 
 
 \subsubsection{Create data directories}
 
 Create a directory (\texttt{/home/dls/data}) to store recorded data.
-\begin{verbatim}
+\begin{shellcmd}
 sudo install -d -o dls -g dls /home/dls/data
-\end{verbatim} 
+\end{shellcmd} 
 
 
 \section{Manage acquisitions with dls\_ctl}
 
 Acquisitions are managed with \texttt{dls\_ctl}.
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo -i
 export PATH=/opt/etherlab/bin:$PATH
 dls_ctl -d /home/dls/data
-\end{verbatim}
+\end{shellcmd}
 
 \subsubsection{Initialize the data directory}
 The main window appears. The program asks whether the data directory
@@ -115,13 +115,13 @@ The program asks whether the acquisition daemon
 
 \noindent In the console, a message indicates that the DLS daemon is now running.
 
-\begin{verbatim}
+\begin{shellout}
 dls_ctl 1.4.0-rc2 revision 51dc3443178a
 DLS data directory "/home/dls/data"
 dlsd 1.4.0-rc2 revision 51dc3443178a
 Using dls directory "/home/dls/data"
 DLS running with PID 26307 [daemon]
-\end{verbatim}
+\end{shellout}
 
 
 \subsubsection{Configure acquisition}
@@ -132,9 +132,10 @@ DLS running with PID 26307 [daemon]
 \end{center}
 
 
-\noindent Fill in the form with the job properties. Warning: unlike the other
-fields, the \textit{Source} field cannot be modified later; therefore it must be
-entered correctly the first time.
+\begin{warning}
+Fill in the form with the job properties. The \textit{Source} field cannot be
+modified later; therefore it must be entered correctly the first time.
+\end{warning}
 
 \begin{center}
 \includegraphics[width=0.35\textwidth]{genpicts/dls_ctl-03.eps}
@@ -186,11 +187,11 @@ The newer viewer (\texttt{dlsgui}) is explained in section \ref{chap:dlsgui}.
 Unlike \texttt{dlsgui}, \texttt{dls\_view} needs file system access to the
 recorded data.
 
-\begin{verbatim}
+\begin{shellcmd}
 sudo -i
 export PATH=/opt/etherlab/bin:$PATH
 dls_view -d /home/dls/data
-\end{verbatim}
+\end{shellcmd}
 
 
 \noindent Select the acquisition job to display.
